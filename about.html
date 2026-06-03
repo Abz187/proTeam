@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | ProTeam Luxury Finishes</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+
+  <style>
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#0A0A0A;
+      cursor:none;
+      overflow-x:hidden;
+    }
+
+    .serif{
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .nav-link{
+      position:relative;
+      transition:.3s;
+    }
+
+    .nav-link::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:1px;
+      background:#C9A84C;
+      transition:.3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after{
+      width:100%;
+    }
+
+    .nav-link.active{
+      color:#C9A84C;
+    }
+
+    @media(max-width:768px){
+      body{
+        cursor:auto;
+      }
+
+      #cursor,
+      #ring{
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"
+class="fixed w-2.5 h-2.5 bg-[#C9A84C] rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"></div>
+
+<div id="ring"
+class="fixed w-9 h-9 border border-[#C9A84C80] rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 transition-all duration-150"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-black border-b border-white/5">
+
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+
+    <!-- LOGO -->
+    <a href="./index.html" class="flex items-center gap-4">
+
+      <img 
+        src="./images/proteam logo.png" 
+        alt="ProTeam Luxury Finishes Logo" 
+        class="h-16 sm:h-20 md:h-24 object-contain"
+      >
+
+      <!-- COMPANY NAME -->
+      <div class="leading-tight">
+
+        <h1 class="text-white uppercase tracking-[0.18em] text-sm sm:text-base md:text-xl font-light">
+          ProTeam
+        </h1>
+
+        <span class="text-[#C9A84C] uppercase tracking-[0.25em] text-[9px] sm:text-xs md:text-sm">
+          Luxury Finishes
+        </span>
+
+      </div>
+
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <ul class="hidden md:flex items-center gap-10 text-xs tracking-widest uppercase text-gray-300">
+
+      <li>
+        <a href="./index.html" class="nav-link">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="./services.html" class="nav-link">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="./about.html" class="nav-link active">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="./process.html" class="nav-link">
+          Process
+        </a>
+      </li>
+
+      <li>
+        <a href="./projects.html" class="nav-link">
+          Projects
+        </a>
+      </li>
+
+    </ul>
+
+    <!-- RIGHT SIDE -->
+    <div class="flex items-center gap-4">
+
+      <!-- DESKTOP CTA -->
+      <a href="https://wa.me/2348091990998"
+      target="_blank"
+      class="hidden md:inline-block relative overflow-hidden bg-[#C9A84C] text-black px-5 py-3 text-[10px] uppercase tracking-widest group">
+
+        <span class="relative z-10">
+          Book Consultation
+        </span>
+
+        <span class="absolute inset-0 bg-[#E8CC7A] scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+
+      </a>
+
+      <!-- MOBILE BUTTON -->
+      <button id="menu-btn"
+      class="md:hidden text-white text-3xl">
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu"
+  class="hidden md:hidden bg-[#0A0A0A] border-t border-white/10 px-6 py-6">
+
+    <ul class="flex flex-col gap-6 text-sm uppercase tracking-widest text-gray-300">
+
+      <li>
+        <a href="./index.html" class="hover:text-[#C9A84C] transition">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="./services.html" class="hover:text-[#C9A84C] transition">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="./about.html" class="text-[#C9A84C]">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="./process.html" class="hover:text-[#C9A84C] transition">
+          Process
+        </a>
+      </li>
+
+      <li>
+        <a href="./projects.html" class="hover:text-[#C9A84C] transition">
+          Projects
+        </a>
+      </li>
+
+      <!-- MOBILE CTA -->
+      <li>
+
+        <a href="https://wa.me/2348091990998"
+        target="_blank"
+        class="inline-block bg-[#C9A84C] text-black px-5 py-3 text-xs uppercase tracking-widest hover:bg-[#E8CC7A] transition duration-300">
+
+          Book Consultation
+
+        </a>
+
+      </li>
+
+    </ul>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-[70vh] flex items-center px-6 md:px-10 overflow-hidden mt-14 md:mt-20">
+
+  <!-- GLOW -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#C9A84C]/10 blur-[140px] rounded-full"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full">
+
+    <p class="text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-6 reveal">
+      About ProTeam
+    </p>
+
+    <h1 class="serif text-6xl md:text-8xl text-white leading-none reveal">
+      Building With
+      <span class="text-[#C9A84C] italic">
+        Excellence
+      </span>
+    </h1>
+
+    <p class="text-gray-400 max-w-2xl mt-10 leading-loose reveal">
+      We deliver premium construction, finishing, painting,
+      and project management solutions crafted with precision,
+      durability, and luxury execution.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="bg-[#0A0A0A] text-white px-6 md:px-10 py-28">
+
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+
+    <!-- LEFT -->
+    <div class="reveal">
+
+      <p class="text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-6">
+        Who We Are
+      </p>
+
+      <h2 class="serif text-5xl md:text-6xl leading-tight font-light">
+        Luxury Finishing <br>
+        Meets Modern Construction
+      </h2>
+
+      <div class="w-24 h-[1px] bg-[#C9A84C] my-10"></div>
+
+      <p class="text-gray-300 leading-9 text-[15px] font-light max-w-2xl">
+        ProTeam Luxury Finishes is a premium construction
+        and finishing company committed to delivering
+        elegant, durable, and high-quality building solutions
+        for residential and commercial projects.
+      </p>
+
+      <p class="text-gray-400 leading-9 text-[15px] font-light mt-8 max-w-2xl">
+        We specialize in general construction, luxury finishing,
+        paint production, screeding, POP installation,
+        painting services, and professional project management
+        with attention to detail and craftsmanship.
+      </p>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="grid gap-6 reveal">
+
+      <!-- CARD -->
+      <div class="border border-white/10 bg-white/[0.02] p-8 hover:border-[#C9A84C]/40 transition duration-500">
+
+        <div class="flex items-start gap-5">
+
+          <div class="w-12 h-12 flex items-center justify-center border border-[#C9A84C]/40 text-[#C9A84C] text-xl">
+            01
+          </div>
+
+          <div>
+
+            <h3 class="text-xl serif mb-3">
+              General Construction
+            </h3>
+
+            <p class="text-gray-400 leading-8 text-sm font-light">
+              Professional construction solutions executed
+              with structural precision, quality materials,
+              and long-lasting durability.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="border border-white/10 bg-white/[0.02] p-8 hover:border-[#C9A84C]/40 transition duration-500">
+
+        <div class="flex items-start gap-5">
+
+          <div class="w-12 h-12 flex items-center justify-center border border-[#C9A84C]/40 text-[#C9A84C] text-xl">
+            02
+          </div>
+
+          <div>
+
+            <h3 class="text-xl serif mb-3">
+              Luxury Finishing
+            </h3>
+
+            <p class="text-gray-400 leading-8 text-sm font-light">
+              Royal POP, plain POP, screeding, and painting
+              services designed to elevate modern interiors
+              and exterior spaces.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="border border-white/10 bg-white/[0.02] p-8 hover:border-[#C9A84C]/40 transition duration-500">
+
+        <div class="flex items-start gap-5">
+
+          <div class="w-12 h-12 flex items-center justify-center border border-[#C9A84C]/40 text-[#C9A84C] text-xl">
+            03
+          </div>
+
+          <div>
+
+            <h3 class="text-xl serif mb-3">
+              Site & Project Management
+            </h3>
+
+            <p class="text-gray-400 leading-8 text-sm font-light">
+              Efficient project coordination, supervision,
+              and management ensuring smooth workflow
+              and successful project delivery.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="text-center py-28 bg-[#111] px-6">
+
+  <p class="text-[#C9A84C] text-xs uppercase tracking-[0.3em] reveal">
+    Start Your Project
+  </p>
+
+  <h2 class="serif text-5xl text-white mt-4 reveal">
+    Let’s Build Something
+    <span class="text-[#C9A84C] italic">
+      Exceptional
+    </span>
+  </h2>
+
+  <p class="text-gray-400 mt-6 max-w-xl mx-auto text-sm leading-loose reveal">
+    From luxury finishing to complete construction solutions,
+    we deliver projects with professionalism and excellence.
+  </p>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#070707] border-t border-white/10 px-6 md:px-10 py-24">
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid md:grid-cols-4 gap-16">
+
+      <!-- BRAND -->
+      <div class="md:pr-10">
+
+        <h2 class="text-white text-2xl uppercase tracking-[0.12em] font-extralight">
+          ProTeam
+        </h2>
+
+        <span class="text-[#C9A84C] uppercase tracking-[0.25em] text-xs">
+          Luxury Finishes
+        </span>
+
+        <p class="mt-7 text-gray-300 leading-8 text-[15px] font-light max-w-sm">
+          …if with us finish with style
+        </p>
+
+      </div>
+
+      <!-- SERVICES -->
+      <div>
+
+        <p class="text-[#C9A84C] uppercase text-xs tracking-[0.35em] mb-8 font-medium">
+          Services
+        </p>
+
+        <ul class="space-y-5 text-[15px] text-gray-300 font-light">
+
+          <li>✦ General Construction</li>
+          <li>✦ Luxury Finishing</li>
+          <li>✦ Paint Production</li>
+          <li>✦ Site & Project Management</li>
+
+        </ul>
+
+      </div>
+
+      <!-- COMPANY -->
+      <div>
+
+        <p class="text-[#C9A84C] uppercase text-xs tracking-[0.35em] mb-8 font-medium">
+          Company
+        </p>
+
+        <ul class="space-y-5 text-[15px] text-gray-300 font-light">
+
+          <li>
+            <a href="./index.html" class="hover:text-[#C9A84C] transition duration-300">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="./services.html" class="hover:text-[#C9A84C] transition duration-300">
+              Services
+            </a>
+          </li>
+
+          <li>
+            <a href="./process.html" class="hover:text-[#C9A84C] transition duration-300">
+              Process
+            </a>
+          </li>
+
+          <li>
+            <a href="./projects.html" class="hover:text-[#C9A84C] transition duration-300">
+              Projects
+            </a>
+          </li>
+
+          <li>
+            <a href="./about.html" class="hover:text-[#C9A84C] transition duration-300">
+              About
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+
+        <p class="text-[#C9A84C] uppercase text-xs tracking-[0.35em] mb-8 font-medium">
+          Contact
+        </p>
+
+        <ul class="space-y-5 text-[15px] text-gray-300 font-light leading-7">
+
+          <li>
+            <a href="mailto:Proteamnigeria@gmail.com"
+            class="hover:text-[#C9A84C] transition duration-300">
+
+              Proteamnigeria@gmail.com
+
+            </a>
+          </li>
+
+          <li>
+            <a href="tel:+2349018888116"
+            class="hover:text-[#C9A84C] transition duration-300">
+
+              +234 901 888 8116
+
+            </a>
+          </li>
+
+          <li>
+            Port-Harcourt • Abuja • Nigeria
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="w-full h-px bg-white/10 my-16"></div>
+
+    <!-- BOTTOM -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+      <p class="text-[11px] tracking-[0.25em] uppercase text-gray-500">
+        © 2026 ProTeam Luxury Finishes — All Rights Reserved
+      </p>
+
+      <div class="flex items-center gap-10 text-[11px] uppercase tracking-[0.3em] text-gray-400">
+
+        <a href="https://www.instagram.com/proteam_luxuryfinishes"
+        target="_blank"
+        class="hover:text-[#C9A84C] transition duration-300">
+
+          Instagram
+
+        </a>
+
+        <a href="https://www.facebook.com/ProTeamLuxuryFinishes"
+        target="_blank"
+        class="hover:text-[#C9A84C] transition duration-300">
+
+          Facebook
+
+        </a>
+
+        <a href="https://www.tiktok.com/@pro_team.finishes"
+        target="_blank"
+        class="hover:text-[#C9A84C] transition duration-300">
+
+          TikTok
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- JS -->
+<script>
+
+  /* MOBILE MENU */
+  const menuBtn =
+    document.getElementById('menu-btn');
+
+  const mobileMenu =
+    document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  /* CURSOR */
+  const cursor =
+    document.getElementById('cursor');
+
+  const ring =
+    document.getElementById('ring');
+
+  document.addEventListener('mousemove', e => {
+
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+
+  });
+
+  /* REVEAL */
+  const reveals =
+    document.querySelectorAll('.reveal');
+
+  window.addEventListener('scroll', () => {
+
+    reveals.forEach(reveal => {
+
+      const windowHeight =
+        window.innerHeight;
+
+      const revealTop =
+        reveal.getBoundingClientRect().top;
+
+      if(revealTop < windowHeight - 100){
+        reveal.classList.add('active');
+      }
+
+    });
+
+  });
+
+</script>
+
+</body>
+</html>

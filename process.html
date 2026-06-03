@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pro Team Luxury | Process</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#0A0A0A;
+      color:white;
+      overflow-x:hidden;
+      cursor:none;
+    }
+
+    .serif{
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    /* CURSOR */
+    #cursor{
+      position:fixed;
+      width:10px;
+      height:10px;
+      background:#C9A84C;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:9999;
+      transform:translate(-50%,-50%);
+    }
+
+    #ring{
+      position:fixed;
+      width:35px;
+      height:35px;
+      border:1px solid rgba(201,168,76,.5);
+      border-radius:50%;
+      pointer-events:none;
+      z-index:9998;
+      transform:translate(-50%,-50%);
+      transition:.15s;
+    }
+
+    /* NAV LINKS */
+    .nav-link{
+      position:relative;
+      transition:.3s;
+    }
+
+    .nav-link::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:1px;
+      background:#C9A84C;
+      transition:.3s;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after{
+      width:100%;
+    }
+
+    .nav-link.active{
+      color:#C9A84C;
+    }
+
+    /* PROCESS CARD */
+    .process-card{
+      position:relative;
+      padding:50px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.02);
+      transition:.5s;
+      overflow:hidden;
+    }
+
+    .process-card:hover{
+      transform:translateY(-10px);
+      border-color:rgba(201,168,76,.4);
+      box-shadow:0 0 50px rgba(201,168,76,.08);
+    }
+
+    .step-number{
+      width:70px;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(201,168,76,.4);
+      color:#C9A84C;
+      font-size:24px;
+      margin-bottom:30px;
+    }
+
+    /* REVEAL */
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:1s;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* MOBILE */
+    @media(max-width:768px){
+
+      body{
+        cursor:auto;
+      }
+
+      #cursor,
+      #ring{
+        display:none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="ring"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-lg border-b border-white/5">
+
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+
+    <!-- LOGO -->
+    <a href="./index.html" class="flex items-center gap-3">
+
+      <img 
+        src="./images/proteam logo.png" 
+        alt="ProTeam Luxury Finishes Logo" 
+        class="h-14 sm:h-16 md:h-20 object-contain"
+      >
+
+      <!-- COMPANY NAME -->
+      <div class="leading-tight">
+
+        <h1 class="text-white uppercase tracking-[0.18em] text-sm sm:text-base md:text-xl font-light">
+          ProTeam
+        </h1>
+
+        <span class="text-[#C9A84C] uppercase tracking-[0.25em] text-[9px] sm:text-[10px] md:text-sm">
+          Luxury Finishes
+        </span>
+
+      </div>
+
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <ul class="hidden md:flex items-center gap-10 text-xs tracking-widest uppercase text-gray-300">
+
+      <li>
+        <a href="./index.html" class="nav-link">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="./services.html" class="nav-link">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="./about.html" class="nav-link">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="./process.html" class="nav-link active">
+          Process
+        </a>
+      </li>
+
+      <li>
+        <a href="./projects.html" class="nav-link">
+          Projects
+        </a>
+      </li>
+
+    </ul>
+
+    <!-- RIGHT -->
+    <div class="flex items-center gap-4">
+
+      <!-- DESKTOP CTA -->
+      <a href="https://wa.me/2348091990998"
+      target="_blank"
+      class="hidden md:inline-block relative overflow-hidden bg-[#C9A84C] text-black px-5 py-3 text-[10px] uppercase tracking-widest group">
+
+        <span class="relative z-10">
+          Book Consultation
+        </span>
+
+        <span class="absolute inset-0 bg-[#E8CC7A] scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+
+      </a>
+
+      <!-- MOBILE BUTTON -->
+      <button id="menu-btn"
+      class="md:hidden text-white text-3xl">
+
+        ☰
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu"
+  class="hidden md:hidden bg-[#0A0A0A] border-t border-white/10 px-6 py-6">
+
+    <ul class="flex flex-col gap-6 text-sm uppercase tracking-widest text-gray-300">
+
+      <li>
+        <a href="./index.html" class="hover:text-[#C9A84C] transition duration-300">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="./services.html" class="hover:text-[#C9A84C] transition duration-300">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="./about.html" class="hover:text-[#C9A84C] transition duration-300">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="./process.html" class="text-[#C9A84C]">
+          Process
+        </a>
+      </li>
+
+      <li>
+        <a href="./projects.html" class="hover:text-[#C9A84C] transition duration-300">
+          Projects
+        </a>
+      </li>
+
+      <!-- MOBILE CTA -->
+      <li class="pt-4">
+
+        <a href="https://wa.me/2348091990998"
+        target="_blank"
+        class="inline-block bg-[#C9A84C] text-black px-5 py-3 text-xs uppercase tracking-widest hover:bg-[#E8CC7A] transition duration-300">
+
+          Book Consultation
+
+        </a>
+
+      </li>
+
+    </ul>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-[60vh] flex items-center px-6 md:px-10 pt-36 overflow-hidden">
+
+  <!-- GLOW -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#C9A84C]/10 blur-[140px] rounded-full"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full">
+
+    <p class="text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-6 reveal">
+
+      Our Work Process
+
+    </p>
+
+    <h1 class="serif text-5xl sm:text-6xl md:text-8xl leading-none reveal">
+
+      Precision In
+      <span class="italic text-[#C9A84C] block mt-2 md:inline">
+
+        Every Step
+
+      </span>
+
+    </h1>
+
+    <p class="text-gray-400 max-w-2xl mt-10 leading-loose reveal text-sm md:text-base">
+
+      We follow a structured and refined construction process
+      that ensures quality, durability, efficiency, and luxury
+      execution from concept to completion.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="py-24 md:py-28 px-6 md:px-10">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- TOP -->
+    <div class="max-w-3xl mb-20 reveal">
+
+      <p class="text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-6">
+
+        How We Work
+
+      </p>
+
+      <h2 class="serif text-4xl md:text-6xl leading-tight">
+
+        Our Construction Process
+
+      </h2>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- STEP 1 -->
+      <div class="process-card reveal">
+
+        <div class="step-number">
+          01
+        </div>
+
+        <h3 class="serif text-3xl mb-6">
+
+          Consultation & Planning
+
+        </h3>
+
+        <p class="text-gray-400 leading-9 text-sm">
+
+          We begin with detailed consultations to understand
+          your project goals, vision, budget, and requirements.
+          Strategic planning ensures smooth execution from start.
+
+        </p>
+
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="process-card reveal">
+
+        <div class="step-number">
+          02
+        </div>
+
+        <h3 class="serif text-3xl mb-6">
+
+          Design & Preparation
+
+        </h3>
+
+        <p class="text-gray-400 leading-9 text-sm">
+
+          Our team develops premium construction and finishing
+          plans while preparing the site, materials, and workflow
+          for efficient project delivery.
+
+        </p>
+
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="process-card reveal">
+
+        <div class="step-number">
+          03
+        </div>
+
+        <h3 class="serif text-3xl mb-6">
+
+          Construction Execution
+
+        </h3>
+
+        <p class="text-gray-400 leading-9 text-sm">
+
+          We execute every stage of construction with structural
+          precision, quality materials, modern techniques,
+          and expert craftsmanship.
+
+        </p>
+
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="process-card reveal">
+
+        <div class="step-number">
+          04
+        </div>
+
+        <h3 class="serif text-3xl mb-6">
+
+          Luxury Finishing
+
+        </h3>
+
+        <p class="text-gray-400 leading-9 text-sm">
+
+          Royal POP, screeding, painting, and luxury detailing
+          are carefully completed to deliver refined,
+          elegant, and durable finishes.
+
+        </p>
+
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="process-card reveal">
+
+        <div class="step-number">
+          05
+        </div>
+
+        <h3 class="serif text-3xl mb-6">
+
+          Quality Inspection
+
+        </h3>
+
+        <p class="text-gray-400 leading-9 text-sm">
+
+          Every project undergoes strict quality control
+          inspections to ensure safety, perfection,
+          durability, and client satisfaction.
+
+        </p>
+
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="process-card reveal">
+
+        <div class="step-number">
+          06
+        </div>
+
+        <h3 class="serif text-3xl mb-6">
+
+          Project Delivery
+
+        </h3>
+
+        <p class="text-gray-400 leading-9 text-sm">
+
+          We deliver completed projects on schedule with
+          professional presentation, final walkthroughs,
+          and long-term value assurance.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="py-24 md:py-28 px-6 md:px-10 border-t border-white/5">
+
+  <div class="max-w-5xl mx-auto text-center reveal">
+
+    <p class="text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-6">
+
+      Start Your Project
+
+    </p>
+
+    <h2 class="serif text-4xl md:text-6xl leading-tight">
+
+      Let's Build Something Exceptional
+
+    </h2>
+
+    <p class="text-gray-400 leading-loose mt-8 max-w-2xl mx-auto text-sm md:text-base">
+
+      Partner with Pro Team Luxury for premium construction,
+      finishing, and project management services tailored
+      to your vision.
+
+    </p>
+
+    <a href="https://wa.me/2348091990998"
+    target="_blank"
+    class="inline-block mt-12 bg-[#C9A84C] text-black px-10 py-5 uppercase tracking-[0.25em] text-xs hover:bg-[#E8CC7A] transition duration-300">
+
+      Book Consultation
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#070707] border-t border-white/10 px-6 md:px-10 py-20">
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+
+      <div>
+
+        <h2 class="text-white text-2xl md:text-3xl tracking-[0.12em] font-extralight uppercase">
+
+          ProTeam
+
+          <span class="text-[#C9A84C]">
+
+            Luxury Finishes
+
+          </span>
+
+        </h2>
+
+        <p class="text-gray-500 mt-4 text-sm">
+          …if with us finish with style
+        </p>
+
+      </div>
+
+      <p class="text-[11px] tracking-[0.25em] uppercase text-gray-500 leading-loose">
+
+        © 2026 ProTeam Luxury — All Rights Reserved
+
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- JS -->
+<script>
+
+  /* MOBILE MENU */
+  const menuBtn =
+    document.getElementById('menu-btn');
+
+  const mobileMenu =
+    document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+
+    mobileMenu.classList.toggle('hidden');
+
+  });
+
+  /* CURSOR */
+  const cursor =
+    document.getElementById('cursor');
+
+  const ring =
+    document.getElementById('ring');
+
+  document.addEventListener('mousemove', e => {
+
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+
+  });
+
+  /* REVEAL */
+  const reveals =
+    document.querySelectorAll('.reveal');
+
+  function revealElements(){
+
+    reveals.forEach(reveal => {
+
+      const windowHeight =
+        window.innerHeight;
+
+      const revealTop =
+        reveal.getBoundingClientRect().top;
+
+      if(revealTop < windowHeight - 100){
+
+        reveal.classList.add('active');
+
+      }
+
+    });
+
+  }
+
+  window.addEventListener('scroll', revealElements);
+
+  revealElements();
+
+</script>
+
+</body>
+</html>

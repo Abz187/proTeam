@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProTeam Luxury Finishes | Services</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+
+  <style>
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:#0A0A0A;
+      cursor:none;
+      overflow-x:hidden;
+    }
+
+    .serif{
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    /* SERVICE CARD */
+    .service-card{
+      position:relative;
+      padding:50px;
+      background:#111;
+      border:1px solid rgba(255,255,255,0.05);
+      overflow:hidden;
+      transition:.5s;
+      backdrop-filter:blur(10px);
+    }
+
+    .service-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        135deg,
+        rgba(201,168,76,0.12),
+        transparent
+      );
+      opacity:0;
+      transition:.5s;
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(201,168,76,.3);
+      box-shadow:
+      0 0 40px rgba(201,168,76,.12),
+      0 0 80px rgba(201,168,76,.06);
+    }
+
+    .service-card:hover::before{
+      opacity:1;
+    }
+
+    /* ICON */
+    .service-icon{
+      width:70px;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(201,168,76,.25);
+      color:#C9A84C;
+      font-size:28px;
+      transition:.4s;
+      background:rgba(201,168,76,.04);
+    }
+
+    .service-card:hover .service-icon{
+      transform:rotate(8deg) scale(1.08);
+      background:#C9A84C;
+      color:black;
+    }
+
+    /* REVEAL */
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* PARTICLES */
+    #serviceParticles{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    #serviceParticles span{
+      position:absolute;
+      width:4px;
+      height:4px;
+      background:#C9A84C;
+      border-radius:50%;
+      opacity:.25;
+      animation:float linear infinite;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh);
+      }
+      to{
+        transform:translateY(-10vh);
+      }
+    }
+
+    @media(max-width:768px){
+      body{
+        cursor:auto;
+      }
+
+      #cursor,
+      #ring{
+        display:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"
+class="fixed w-2.5 h-2.5 bg-[#C9A84C] rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"></div>
+
+<div id="ring"
+class="fixed w-9 h-9 border border-[#C9A84C80] rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 transition-all duration-150"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-black border-b border-white/5">
+
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+
+    <!-- LOGO -->
+    <a href="./index.html" class="flex items-center gap-4">
+
+      <img 
+        src="./images/proteam logo.png" 
+        alt="ProTeam Luxury Finishes Logo" 
+        class="h-16 sm:h-20 md:h-24 object-contain"
+      >
+
+      <!-- COMPANY NAME -->
+      <div class="leading-tight">
+
+        <h1 class="text-white uppercase tracking-[0.18em] text-sm sm:text-lg md:text-xl font-light">
+          ProTeam
+        </h1>
+
+        <span class="text-[#C9A84C] uppercase tracking-[0.25em] text-[10px] sm:text-xs md:text-sm">
+          Luxury Finishes
+        </span>
+
+      </div>
+
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <ul class="hidden md:flex items-center gap-10 text-xs tracking-widest uppercase text-gray-300">
+
+      <!-- HOME -->
+      <li class="relative group">
+        <a href="./index.html" class="hover:text-[#C9A84C] transition duration-300">
+          Home
+        </a>
+
+        <span class="absolute left-0 -bottom-1 w-0 h-[1px] bg-[#C9A84C] group-hover:w-full transition-all duration-300"></span>
+      </li>
+
+      <!-- SERVICES ACTIVE -->
+      <li class="relative group">
+        <a href="./services.html" class="text-[#C9A84C] transition duration-300">
+          Services
+        </a>
+
+        <span class="absolute left-0 -bottom-1 w-full h-[1px] bg-[#C9A84C]"></span>
+      </li>
+
+      <!-- ABOUT -->
+      <li class="relative group">
+        <a href="./about.html" class="hover:text-[#C9A84C] transition duration-300">
+          About
+        </a>
+
+        <span class="absolute left-0 -bottom-1 w-0 h-[1px] bg-[#C9A84C] group-hover:w-full transition-all duration-300"></span>
+      </li>
+
+      <!-- PROCESS -->
+      <li class="relative group">
+        <a href="./process.html" class="hover:text-[#C9A84C] transition duration-300">
+          Process
+        </a>
+
+        <span class="absolute left-0 -bottom-1 w-0 h-[1px] bg-[#C9A84C] group-hover:w-full transition-all duration-300"></span>
+      </li>
+
+      <!-- PROJECTS -->
+      <li class="relative group">
+        <a href="./projects.html" class="hover:text-[#C9A84C] transition duration-300">
+          Projects
+        </a>
+
+        <span class="absolute left-0 -bottom-1 w-0 h-[1px] bg-[#C9A84C] group-hover:w-full transition-all duration-300"></span>
+      </li>
+
+    </ul>
+
+    <!-- RIGHT SIDE -->
+    <div class="flex items-center gap-4">
+
+      <!-- DESKTOP CTA -->
+      <a href="https://wa.me/2348091990998"
+      target="_blank"
+      class="hidden md:inline-block relative overflow-hidden bg-[#C9A84C] text-black px-5 py-3 text-[10px] uppercase tracking-widest group">
+
+        <span class="relative z-10">
+          Book Consultation
+        </span>
+
+        <span class="absolute inset-0 bg-[#E8CC7A] scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
+
+      </a>
+
+      <!-- MOBILE BUTTON -->
+      <button id="menu-btn"
+      class="md:hidden text-white text-3xl">
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu"
+  class="hidden md:hidden bg-[#0A0A0A] border-t border-white/10 px-6 py-6">
+
+    <ul class="flex flex-col gap-6 text-sm uppercase tracking-widest text-gray-300">
+
+      <li>
+        <a href="./index.html" class="hover:text-[#C9A84C] transition duration-300">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="./services.html" class="text-[#C9A84C]">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="./about.html" class="hover:text-[#C9A84C] transition duration-300">
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="./process.html" class="hover:text-[#C9A84C] transition duration-300">
+          Process
+        </a>
+      </li>
+
+      <li>
+        <a href="./projects.html" class="hover:text-[#C9A84C] transition duration-300">
+          Projects
+        </a>
+      </li>
+
+      <!-- MOBILE CTA -->
+      <li class="pt-2">
+        <a href="https://wa.me/2348091990998"
+        target="_blank"
+        class="inline-block bg-[#C9A84C] text-black px-4 py-3 text-[11px] uppercase tracking-widest hover:bg-[#E8CC7A] transition duration-300">
+
+          Book Consultation
+
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-[70vh] flex items-center px-6 md:px-10 overflow-hidden mt-10">
+
+  <!-- GLOW -->
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#C9A84C]/10 blur-[140px] rounded-full"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto w-full">
+
+    <p class="text-[#C9A84C] uppercase tracking-[0.35em] text-xs mb-6 reveal">
+      Our Services
+    </p>
+
+    <h1 class="serif text-6xl md:text-8xl text-white leading-none reveal">
+      Luxury
+      <span class="text-[#C9A84C] italic">
+        Construction
+      </span>
+    </h1>
+
+    <p class="text-gray-400 max-w-2xl mt-10 leading-loose reveal">
+      Delivering premium construction, finishing, paint production,
+      and project management services with modern craftsmanship,
+      durability, and refined execution.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+<section class="relative py-28 px-6 md:px-10 overflow-hidden">
+
+  <!-- PARTICLES -->
+  <div id="serviceParticles"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto">
+
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+      <!-- CARD -->
+      <div class="service-card reveal">
+
+        <div class="service-icon">
+          🏗
+        </div>
+
+        <h3 class="serif text-3xl text-white mt-6">
+          General Construction
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-loose mt-4">
+          Professional residential and commercial construction
+          delivered with structural precision, premium quality,
+          and long-lasting durability.
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="service-card reveal">
+
+        <div class="service-icon">
+          ✨
+        </div>
+
+        <h3 class="serif text-3xl text-white mt-6">
+          Royal & Plain POP
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-loose mt-4">
+          Elegant ceiling finishing and decorative POP solutions
+          crafted to elevate luxury interiors with modern aesthetics.
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="service-card reveal">
+
+        <div class="service-icon">
+          🎨
+        </div>
+
+        <h3 class="serif text-3xl text-white mt-6">
+          Painting & Screeding
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-loose mt-4">
+          Smooth screeding and premium painting services designed
+          for flawless walls, elegant finishes, and lasting beauty.
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="service-card reveal">
+
+        <div class="service-icon">
+          🪣
+        </div>
+
+        <h3 class="serif text-3xl text-white mt-6">
+          Paint Production
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-loose mt-4">
+          High-quality paint manufacturing using durable materials,
+          rich pigmentation, and premium finishing standards.
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="service-card reveal">
+
+        <div class="service-icon">
+          📐
+        </div>
+
+        <h3 class="serif text-3xl text-white mt-6">
+          Site Management
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-loose mt-4">
+          Efficient supervision and coordination ensuring smooth
+          construction workflow, safety compliance, and quality control.
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="service-card reveal">
+
+        <div class="service-icon">
+          🏢
+        </div>
+
+        <h3 class="serif text-3xl text-white mt-6">
+          Project Management
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-loose mt-4">
+          Complete project planning and execution focused on timelines,
+          budget efficiency, coordination, and excellent delivery.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#070707] border-t border-white/10 px-6 md:px-10 py-20">
+
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+      <h2 class="text-white text-3xl tracking-[0.12em] font-extralight uppercase">
+        ProTeam
+        <span class="text-[#C9A84C] font-light">
+          Luxury Finishes
+        </span>
+      </h2>
+
+      <p class="text-[11px] tracking-[0.25em] uppercase text-gray-500">
+        © 2026 ProTeam Luxury Finishes — All Rights Reserved
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- JS -->
+<script>
+
+  /* MOBILE MENU */
+  const menuBtn =
+    document.getElementById('menu-btn');
+
+  const mobileMenu =
+    document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  /* CUSTOM CURSOR */
+  const cursor =
+    document.getElementById('cursor');
+
+  const ring =
+    document.getElementById('ring');
+
+  document.addEventListener('mousemove', e => {
+
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+
+  });
+
+  /* REVEAL */
+  const reveals =
+    document.querySelectorAll('.reveal');
+
+  window.addEventListener('scroll', () => {
+
+    reveals.forEach(reveal => {
+
+      const windowHeight =
+        window.innerHeight;
+
+      const revealTop =
+        reveal.getBoundingClientRect().top;
+
+      if(revealTop < windowHeight - 100){
+        reveal.classList.add('active');
+      }
+
+    });
+
+  });
+
+  /* PARTICLES */
+  const particles =
+    document.getElementById('serviceParticles');
+
+  for(let i = 0; i < 35; i++){
+
+    const span =
+      document.createElement('span');
+
+    span.style.left =
+      Math.random() * 100 + 'vw';
+
+    span.style.animationDuration =
+      5 + Math.random() * 12 + 's';
+
+    span.style.opacity =
+      Math.random();
+
+    particles.appendChild(span);
+  }
+
+</script>
+
+</body>
+</html>
